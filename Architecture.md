@@ -56,9 +56,12 @@ flowchart TB
         end
 
         subgraph BE["backend/"]
-            CLI["components/cli/ - REST server"]
-            Utils["components/utilities/ - FFmpeg"]
+            CLI["components/cli/ - Thin CLI"]
+            Server["components/server/ - Axum HTTP"]
+            Rest["components/rest/ - Route handlers"]
+            Crud["components/crud/ - Persistence"]
             Agent["components/agent/ - Ollama"]
+            Utils["components/utilities/ - FFmpeg"]
         end
 
         subgraph Shared["shared/"]
